@@ -20,7 +20,7 @@ supported.patchlevels=
 '; } # end properties
 
 # shell variables
-block=/dev/block/bootdevice/by-name/boot;
+BLOCK=boot;
 is_slot_device=0;
 ramdisk_compression=auto;
 
@@ -30,9 +30,8 @@ ramdisk_compression=auto;
 . tools/ak3-core.sh;
 
 ## AnyKernel install
-split_boot;
-flash_boot;
-flash_dtbo;
+dump_boot;
+write_boot;
 
 exit 0
 ## end install
