@@ -594,72 +594,83 @@
 
 				qcom,speed-bin = <128>;
 
-				qcom,initial-pwrlevel = <5>;
-				qcom,ca-target-pwrlevel = <3>;
+				qcom,initial-pwrlevel = <6>;
+				qcom,ca-target-pwrlevel = <4>;
 
-				/* NOM_L1 (Наш разгон 650) */
+				/* HIGH (700 MHz OC для рендера) */
 				qcom,gpu-pwrlevel@0 {
 					reg = <0>;
+					qcom,gpu-freq = <700000000>;
+					qcom,bus-freq = <11>;
+					qcom,bus-min = <10>;
+					qcom,bus-max = <11>;
+				};
+
+				/* NOM_L1 (650 MHz UV) */
+				qcom,gpu-pwrlevel@1 {
+					reg = <1>;
 					qcom,gpu-freq = <650000000>;
 					qcom,bus-freq = <11>;
 					qcom,bus-min = <10>;
 					qcom,bus-max = <11>;
 				};
 
-				/* NOM (Сток 504) */
-				qcom,gpu-pwrlevel@1 {
-					reg = <1>;
-					qcom,gpu-freq = <504000000>;
+				/* NOM (616 MHz UV для CapCut) */
+				qcom,gpu-pwrlevel@2 {
+					reg = <2>;
+					qcom,gpu-freq = <616000000>;
 					qcom,bus-freq = <11>;
 					qcom,bus-min = <9>;
 					qcom,bus-max = <11>;
 				};
 
-				/* SVS_L1 (Сток 430) */
-				qcom,gpu-pwrlevel@2 {
-					reg = <2>;
-					qcom,gpu-freq = <430000000>;
+				/* LOW_L1 (504 MHz UV) */
+				qcom,gpu-pwrlevel@3 {
+					reg = <3>;
+					qcom,gpu-freq = <504000000>;
 					qcom,bus-freq = <11>;
 					qcom,bus-min = <8>;
 					qcom,bus-max = <11>;
 				};
 
-				/* SVS (Сток 355) */
-				qcom,gpu-pwrlevel@3 {
-					reg = <3>;
-					qcom,gpu-freq = <355000000>;
-					qcom,bus-freq = <8>;
-					qcom,bus-min = <5>;
-					qcom,bus-max = <9>;
-				};
-
-				/* LOW SVS (Сток 267) */
+				/* LOW (430 MHz UV) */
 				qcom,gpu-pwrlevel@4 {
 					reg = <4>;
-					qcom,gpu-freq = <267000000>;
+					qcom,gpu-freq = <430000000>;
+					qcom,bus-freq = <8>;
+					qcom,bus-min = <6>;
+					qcom,bus-max = <10>;
+				};
+
+				/* LOWER (355 MHz UV) */
+				qcom,gpu-pwrlevel@5 {
+					reg = <5>;
+					qcom,gpu-freq = <355000000>;
 					qcom,bus-freq = <6>;
 					qcom,bus-min = <4>;
 					qcom,bus-max = <8>;
 				};
 
-				/* MIN SVS (Сток 180) */
-				qcom,gpu-pwrlevel@5 {
-					reg = <5>;
+				/* MIN (180 MHz) */
+				qcom,gpu-pwrlevel@6 {
+					reg = <6>;
 					qcom,gpu-freq = <180000000>;
 					qcom,bus-freq = <4>;
 					qcom,bus-min = <3>;
 					qcom,bus-max = <4>;
 				};
 
-				/* XO (Сток 0) */
-				qcom,gpu-pwrlevel@6 {
-					reg = <6>;
+				/* XO */
+				qcom,gpu-pwrlevel@7 {
+					reg = <7>;
 					qcom,gpu-freq = <0>;
 					qcom,bus-freq = <0>;
 					qcom,bus-min = <0>;
 					qcom,bus-max = <0>;
 				};
 			};
+		};
+	};
 
 	kgsl_msm_iommu: qcom,kgsl-iommu {
 		compatible = "qcom,kgsl-smmu-v2";
