@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+export KBUILD_BUILD_USER="Epifairs"
+export KBUILD_BUILD_HOST="Custom"
 DATE=$(date +"%Y%m%d-%H%M")
 KERNEL_NAME="kowalski-UV-$DATE"
 
