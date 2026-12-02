@@ -1104,12 +1104,24 @@ static int clk_osm_read_lut(struct platform_device *pdev, struct clk_osm *c)
 					((data & GENMASK(21, 16)) >> 16);
 		c->osm_table[i].open_loop_volt = (data & GENMASK(11, 0));
 
-		/* Андервольт CPU */
+		/* Дифференцированный андервольт CPU */
 		if (c->osm_table[i].open_loop_volt > 500) {
 			if (c->cluster_num == 1) {
-				c->osm_table[i].open_loop_volt -= 50; // Silver: -35 мВ
+				/* Silver: больше UV на низких частотах */
+				if (c->osm_table[i].frequency <= 1209600)
+					c->osm_table[i].open_loop_volt -= 75;
+				else if (c->osm_table[i].frequency <= 1516800)
+					c->osm_table[i].open_loop_volt -= 65;
+				else
+					c->osm_table[i].open_loop_volt -= 50;
 			} else if (c->cluster_num == 2) {
-				c->osm_table[i].open_loop_volt -= 75; // Gold: -50 мВ
+				/* Gold: больше UV на низких частотах */
+				if (c->osm_table[i].frequency <= 1363200)
+					c->osm_table[i].open_loop_volt -= 100;
+				else if (c->osm_table[i].frequency <= 1843200)
+					c->osm_table[i].open_loop_volt -= 85;
+				else
+					c->osm_table[i].open_loop_volt -= 75;
 			}
 			data = (data & ~GENMASK(11, 0)) | (c->osm_table[i].open_loop_volt & GENMASK(11, 0));
 			clk_osm_write_reg(c, data, VOLT_REG + i * OSM_REG_SIZE);
