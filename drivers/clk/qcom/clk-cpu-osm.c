@@ -1107,9 +1107,9 @@ static int clk_osm_read_lut(struct platform_device *pdev, struct clk_osm *c)
 		/* Андервольт CPU */
 		if (c->osm_table[i].open_loop_volt > 500) {
 			if (c->cluster_num == 1) {
-				c->osm_table[i].open_loop_volt -= 35; // Silver: -35 мВ
+				c->osm_table[i].open_loop_volt -= 50; // Silver: -35 мВ
 			} else if (c->cluster_num == 2) {
-				c->osm_table[i].open_loop_volt -= 50; // Gold: -50 мВ
+				c->osm_table[i].open_loop_volt -= 75; // Gold: -50 мВ
 			}
 			data = (data & ~GENMASK(11, 0)) | (c->osm_table[i].open_loop_volt & GENMASK(11, 0));
 			clk_osm_write_reg(c, data, VOLT_REG + i * OSM_REG_SIZE);
