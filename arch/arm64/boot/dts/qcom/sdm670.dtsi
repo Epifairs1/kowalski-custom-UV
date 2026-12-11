@@ -2635,9 +2635,6 @@
 			<MSM_BUS_MASTER_AMPSS_M0 MSM_BUS_SLAVE_EBI_CH0>;
 		qcom,active-only;
 		qcom,bw-tbl =
-			< MHZ_TO_MBPS( 100, 4) >, /* 381 MB/s */
-			< MHZ_TO_MBPS( 200, 4) >, /* 762 MB/s */
-			< MHZ_TO_MBPS( 300, 4) >, /* 1144 MB/s */
 			< MHZ_TO_MBPS( 451, 4) >, /* 1720 MB/s */
 			< MHZ_TO_MBPS( 547, 4) >, /* 2086 MB/s */
 			< MHZ_TO_MBPS( 681, 4) >, /* 2597 MB/s */
@@ -2665,8 +2662,6 @@
 		qcom,src-dst-ports = <1 512>;
 		qcom,active-only;
 		qcom,bw-tbl =
-			< MHZ_TO_MBPS( 100, 4) >, /* 381 MB/s */
-			< MHZ_TO_MBPS( 200, 4) >, /* 762 MB/s */
 			< MHZ_TO_MBPS( 300, 4) >, /* 1144 MB/s */
 			< MHZ_TO_MBPS( 451, 4) >, /* 1720 MB/s */
 			< MHZ_TO_MBPS( 547, 4) >, /* 2086 MB/s */
@@ -2685,9 +2680,6 @@
 		qcom,active-only;
 		status = "ok";
 		qcom,bw-tbl =
-			< MHZ_TO_MBPS( 100, 4) >, /* 381 MB/s */
-			< MHZ_TO_MBPS( 200, 4) >, /* 762 MB/s */
-			< MHZ_TO_MBPS( 300, 4) >, /* 1144 MB/s */
 			< MHZ_TO_MBPS( 451, 4) >, /* 1720 MB/s */
 			< MHZ_TO_MBPS( 547, 4) >, /* 2086 MB/s */
 			< MHZ_TO_MBPS( 681, 4) >, /* 2597 MB/s */

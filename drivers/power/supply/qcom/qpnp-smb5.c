@@ -70,7 +70,7 @@ static struct smb_params smb5_pmi632_params = {
 	.otg_cl			= {
 		.name	= "usb otg current limit",
 		.reg	= DCDC_OTG_CURRENT_LIMIT_CFG_REG,
-		.min_u	= 500000,
+		.min_u	= 1000000,
 		.max_u	= 1000000,
 		.step_u	= 250000,
 	},
@@ -153,9 +153,9 @@ static struct smb_params smb5_pm855b_params = {
 	.otg_cl			= {
 		.name	= "usb otg current limit",
 		.reg	= DCDC_OTG_CURRENT_LIMIT_CFG_REG,
-		.min_u	= 500000,
+		.min_u	= 1000000,
 		.max_u	= 3000000,
-		.step_u	= 500000,
+		.step_u	= 1000000,
 	},
 	.jeita_cc_comp_hot	= {
 		.name	= "jeita fcc reduction",
@@ -232,7 +232,7 @@ module_param_named(
 	pd_disabled, __pd_disabled, int, 0600
 );
 
-static int __weak_chg_icl_ua = 500000;
+static int __weak_chg_icl_ua = 1000000;
 module_param_named(
 	weak_chg_icl_ua, __weak_chg_icl_ua, int, 0600
 );

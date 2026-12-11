@@ -821,7 +821,7 @@ static const struct apsd_result *smblib_update_usb_type(struct smb_charger *chg)
 			chg->real_charger_type = apsd_result->pst;
 			chg->usb_psy_desc.type = apsd_result->pst;
 		} else {
-			smblib_set_icl_current(chg, 500000);
+			smblib_set_icl_current(chg, 1000000);
 		}
 	}
 
@@ -1087,7 +1087,7 @@ static int smblib_get_pulse_cnt(struct smb_charger *chg, int *count)
 #define USBIN_25MA	25000
 #define USBIN_100MA	100000
 #define USBIN_150MA	150000
-#define USBIN_500MA	500000
+#define USBIN_500MA	1000000
 #define USBIN_900MA	900000
 
 static int set_sdp_current(struct smb_charger *chg, int icl_ua)
@@ -1198,7 +1198,7 @@ int smblib_set_icl_current(struct smb_charger *chg, int icl_ua)
 			usb_present = val.intval;
 		if (usb_present
 				&& chg->typec_mode == POWER_SUPPLY_TYPEC_NONE)
-			set_sdp_current(chg, 500000);
+			set_sdp_current(chg, 1000000);
 		else
 			set_sdp_current(chg, 100000);
 		rc = smblib_set_charge_param(chg, &chg->param.usb_icl, icl_ua);
@@ -1789,7 +1789,7 @@ int smblib_vconn_regulator_is_enabled(struct regulator_dev *rdev)
 #define MAX_RETRY		15
 #define MIN_DELAY_US		2000
 #define MAX_DELAY_US		9000
-static int otg_current[] = {250000, 500000, 1000000, 1500000};
+static int otg_current[] = {250000, 1000000, 1000000, 1500000};
 static int smblib_enable_otg_wa(struct smb_charger *chg)
 {
 	u8 stat;
@@ -3360,7 +3360,7 @@ int smblib_get_prop_die_health(struct smb_charger *chg,
 	return 0;
 }
 
-#define SDP_CURRENT_UA			500000
+#define SDP_CURRENT_UA			1000000
 #define CDP_CURRENT_UA			1500000
 #define DCP_CURRENT_UA			1800000
 #define HVDCP2_CURRENT_UA		1500000
@@ -4236,7 +4236,7 @@ static void smblib_cc_float_charge_work(struct work_struct *work)
 		chg->real_charger_type = POWER_SUPPLY_TYPE_USB_DCP;
 		chg->usb_psy_desc.type = POWER_SUPPLY_TYPE_USB_DCP;
 		vote(chg->usb_icl_votable, LEGACY_UNKNOWN_VOTER, false, 0);
-		vote(chg->usb_icl_votable, CC_FLOAT_VOTER, true, 500000);
+		vote(chg->usb_icl_votable, CC_FLOAT_VOTER, true, 1000000);
 		power_supply_changed(chg->batt_psy);
 	}
 }
@@ -4821,7 +4821,7 @@ static void smblib_force_legacy_icl(struct smb_charger *chg, int pst)
 		 */
 		if (!is_client_vote_enabled(chg->usb_icl_votable,
 								USB_PSY_VOTER))
-			vote(chg->usb_icl_votable, USB_PSY_VOTER, true, 500000);
+			vote(chg->usb_icl_votable, USB_PSY_VOTER, true, 1000000);
 		vote(chg->usb_icl_votable, LEGACY_UNKNOWN_VOTER, false, 0);
 		break;
 	case POWER_SUPPLY_TYPE_USB_CDP:
@@ -4850,7 +4850,7 @@ static void smblib_force_legacy_icl(struct smb_charger *chg, int pst)
 		break;
 	default:
 		smblib_err(chg, "Unknown APSD %d; forcing 500mA\n", pst);
-		vote(chg->usb_icl_votable, LEGACY_UNKNOWN_VOTER, true, 500000);
+		vote(chg->usb_icl_votable, LEGACY_UNKNOWN_VOTER, true, 1000000);
 		break;
 	}
 }
@@ -4943,7 +4943,7 @@ static void smblib_handle_apsd_done(struct smb_charger *chg, bool rising)
 
 		/* if floated charger is detected, and audio accessory set icl to 500 */
 		if (chg->typec_mode == POWER_SUPPLY_TYPEC_SINK_AUDIO_ADAPTER) {
-			vote(chg->usb_icl_votable, LEGACY_UNKNOWN_VOTER, true, 500000);
+			vote(chg->usb_icl_votable, LEGACY_UNKNOWN_VOTER, true, 1000000);
 			chg->real_charger_type = POWER_SUPPLY_TYPE_USB_FLOAT;
 			chg->usb_psy_desc.type = POWER_SUPPLY_TYPE_USB_FLOAT;
 		}
